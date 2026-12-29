@@ -1,0 +1,19 @@
+{
+  "name": "patch-io-pages",
+  "private": true,
+  "description": "Patch-I/O 公式サイトと操作ガイドの静的ビルド",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test check.test.mjs pages.test.mjs",
+    "bundle": "npm run build -- --release && npm test && python3 bundle.py",
+    "bundle:guide": "npm run build -- --without-downloads && npm test && python3 bundle.py"
+  },
+  "dependencies": {
+    "marked": "18.4.5",
+    "parse5": "8.1.1"
+  }
+}

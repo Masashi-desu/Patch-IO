@@ -1,0 +1,89 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Compare and publish serially so the next run sees the last successful deployment.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+      digest: ${{ steps.compare.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Build and test the site
+        run: |
+          npm --prefix website ci --ignore-scripts --no-audit --no-fund
+          npm --prefix website run build -- --without-downloads
+          npm --prefix website test
+      - name: Read the Pages URL
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Compare generated files with the published site
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "Superseded by a newer commit on main."
+            exit 0
+          fi
+          node website/pages.mjs "$PAGES_URL"
+      - name: Upload changed pages
+        if: steps.compare.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build-pages
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the published site
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          for attempt in {1..12}; do
+            url="${PAGES_URL%/}/site-sha256.txt?check=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            if [[ "$(curl -fsSL --max-time 10 "$url")" == "$EXPECTED" ]]; then
+              echo "Published site matches the tested artifact."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The published digest did not match the tested artifact."
+          exit 1
