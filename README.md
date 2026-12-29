@@ -1,12 +1,14 @@
 # Patch-I/O
 
+[紹介サイト](https://masashi-desu.github.io/Patch-IO/) · [使い方ガイド](https://masashi-desu.github.io/Patch-IO/guide/index.html) · [GitHub Releases](https://github.com/Masashi-desu/Patch-IO/releases)
+
 Mac のマイク、アプリの再生音、システムオーディオをまとめ、配信アプリやヘッドフォンへ別々に送れるデスクトップミキサーです。接続と音量をパッチとして保存できます。正式名称は **Patch-I/O**、ファイル名は **Patch-IO**、コマンド名は **patch-io** です。
 
 ![マイクとシステムオーディオを BlackHole とモニターに接続した初期画面の例](docs/images/default.png)
 
 ## Mac で始める
 
-1. `Patch-IO-macOS.zip` を展開し、`Patch-IO.app` を任意の場所に置いて開きます。ソースからビルドした場合は `build-macos/Patch-IO.app` です。この版はローカルのアドホック署名で、Developer ID 署名と公証は行っていません。
+1. [入手方法と対応環境](https://masashi-desu.github.io/Patch-IO/download.html)を確認します。初回リリースまでは[ソースからビルド](#ソースからビルド)して `build-macos/Patch-IO.app` を開きます。リリース版は GitHub Releases の Assets から `Patch-IO-macOS.zip` を入手して展開します。現在の開発版はアドホック署名で、Developer ID 署名と公証は行っていません。
 2. **サウンドチェック** を選んで **開始** を押します。初期状態ではテスト音 → Main Mix → レベルチェックの順に、実機の入力も出力も使わずに処理します。左右が約 −26 dBFS になれば動作しています。**停止** を押してから次へ進みます。
 3. **メインミックス** または **ボイスチャット** を選びます。最初の構成は起動時に見つかった機器で決まります。機器名、出力先、ミュートを確認してください。初期の物理モニターはミュート、アプリの起動時は常に停止です。
 4. 各列の **＋** でノードを追加し、左右の端子をドラッグするか、順にクリックしてつなぎます。**接続一覧** で LR を選ぶと左右一括で接続できます。ケーブルをクリックすると解除メニューが開きます。
@@ -91,4 +93,4 @@ GUI が不要な場合は CMake の構成時に `-DPATCH_GUI=OFF` を指定し�
 
 紹介ページには無音のミキサーデモとスキンの比較があり、ガイドでは画面の配色を試して CSS をコピーできます。ローカルで生成したサイトの入口は `build-pages/index.html` です。
 
-`main` に push すると GitHub Actions がサイトを生成してテストし、公開中のファイルと差分がある場合だけ GitHub Pages にデプロイします。ローカルでの生成方法と公開設定は [紹介サイトの README](website/README.md) にあります。
+`main` に push すると GitHub Actions がサイトを生成してテストし、公開中のファイルと差分がある場合だけ GitHub Pages にデプロイします。生成方法、公開設定、GitHub Releases との連携は [紹介サイトの README](https://github.com/Masashi-desu/Patch-IO/blob/main/website/README.md) にあります。
