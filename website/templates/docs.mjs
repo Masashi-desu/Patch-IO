@@ -3,6 +3,7 @@ import {codeBlock, escape, guides, icon, shell} from './common.mjs';
 import {palette, samples} from './palette.mjs';
 
 const anchors = {
+  'macOS':'macos', 'Windows':'windows', 'Linux':'linux',
   'まず試す':'try', 'ノードの HTML':'node', 'アプリ全体の HTML':'app', '制約と復旧':'limits',
   'Mac で CLI を使う':'cli', '実機の音を使わず配線を試す':'example',
   'MCP クライアントを接続する':'mcp', '6 つのツール':'tools',

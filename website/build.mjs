@@ -7,12 +7,13 @@ import {guides} from './templates/common.mjs';
 import {home} from './templates/home.mjs';
 import {guidePage} from './templates/docs.mjs';
 import {download} from './templates/download.mjs';
+import {latestRelease} from './releases.mjs';
 
 const site = dirname(fileURLToPath(import.meta.url));
 const root = dirname(site);
 const read = file => readFileSync(join(root,file),'utf8');
 const mode = process.argv[2];
-if (mode && mode !== '--without-downloads' && mode !== '--release') throw new Error('Unknown build mode ' + mode);
+if (mode && !['--without-downloads','--release','--github'].includes(mode)) throw new Error('Unknown build mode ' + mode);
 const version = read('CMakeLists.txt').match(/project\(PatchIO VERSION ([\d.]+)/)?.[1];
 if (!version) throw new Error('Patch-I/O version missing in CMakeLists.txt');
 const out = join(root,'build-pages');
@@ -60,10 +61,11 @@ function sections(page,guide) {
 try {
   const hasPackages = existsSync(join(root,'dist/SHA256SUMS.txt'));
   if (mode === '--release' && !hasPackages) throw new Error('dist/SHA256SUMS.txt is required for a release');
-  const packs = mode !== '--without-downloads' && hasPackages
+  const packs = mode === '--release'
     ? JSON.parse(execFileSync('python3',[join(site,'bundle.py'),'prepare',temp],{encoding:'utf8'}))
     : null;
-  const data = {version,packs};
+  const release = mode === '--github' ? await latestRelease() : null;
+  const data = {version,packs,release};
   for (const dir of ['guide','assets','images','examples/skins']) mkdirSync(join(temp,dir),{recursive:true});
   for (const asset of ['site.css','docs.css','appearance.js','demo.js','site.js']) copy('website/assets/'+asset,'assets/'+asset);
   copy('ui/icon.svg','assets/icon.svg');
@@ -90,7 +92,7 @@ try {
     rmSync(out,{recursive:true});
   }
   renameSync(temp,out);
-  console.log(`Patch-I/O v${version}: ${guides.length} guides, ${packs?.length ?? 0} downloads → ${out}`);
+  console.log(`Patch-I/O v${version}: ${guides.length} guides, ${packs?.length ?? 0} local downloads, GitHub release ${release?.tag ?? 'none'} → ${out}`);
 } finally {
   rmSync(temp,{force:true,recursive:true});
 }

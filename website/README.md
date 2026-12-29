@@ -1,11 +1,11 @@
 # Patch-I/O の紹介サイト
 
-GitHub Pages 用の静的サイトです。紹介、OS 別の入手方法、使い方ガイド 8 本を日本語で掲載しています。HTML、CSS、JavaScript、画像、サンプルはすべて同じサイトから読み込みます。URL は相対パスで、`https://<owner>.github.io/Patch-IO/` のようなプロジェクト単位の URL にも対応します。
+[Patch-I/O の紹介サイト](https://masashi-desu.github.io/Patch-IO/) は、紹介、OS 別の入手方法、使い方ガイド 8 本を掲載しています。HTML、CSS、JavaScript、画像、サンプルはすべて同じサイトから読み込みます。アプリの配布先は [GitHub Releases](https://github.com/Masashi-desu/Patch-IO/releases) です。
 
 ## 生成済みのサイトを開く
 
 - この作業フォルダーでは `build-pages/index.html` をブラウザで開きます。
-- 配布用は `output/Patch-IO-pages.zip`、アプリを配布せずに紹介とガイドだけを公開する場合は `output/Patch-IO-guide-only.zip` です。展開先の `index.html` からも閲覧できます。
+- 紹介とガイドをオフラインで開く場合は `output/Patch-IO-guide-only.zip` を展開して `index.html` を開きます。`output/Patch-IO-pages.zip` は手元のアプリを同梱したローカル確認用です。
 - スキンガイドの入口は `guide/customize.html`、配色プレビューへの直通リンクは `guide/customize.html#palette` です。
 - トップのミキサーは無音で操作できます。各ボタンで接続を切り替え、ノブでゲインを調整します。「MAIN MIX」を押すとメーターを一時停止・再開できます。ブラウザから音声機器やアプリ本体へは接続しません。
 - スキンの比較はクリック、タップ、左右の矢印キーに対応します。画面を選ぶと拡大できます。
@@ -26,12 +26,24 @@ GitHub Pages 用の静的サイトです。紹介、OS 別の入手方法、使�
 
 初回など比較ファイルが 404 の場合と、ハッシュが異なる場合だけデプロイします。通信エラーや不正な値の場合は処理を中止します。複数の実行は直列に処理し、公開後にハッシュを再取得して照合します。失敗した場合はテストや公開設定を確認し、`main` から再実行してください。
 
+### GitHub Releases と連携する
+
+`npm --prefix website run build:pages` はビルド時に [最新の正式リリース](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) の情報だけを取得します。下書き、プレリリース、対応ファイルがない場合はリリース一覧とビルド手順を案内します。ファイルがある OS では [最新版のリリースページ](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases) と Assets で選ぶファイル名を表示します。配布バイナリは Pages にコピーしません。
+
+今後リリース用の CI を追加する際は、下記の配布ファイル名で Assets のアップロードと正式公開を終えてから、`actions: write` 権限と `GH_TOKEN` を持つステップで次のコマンドを実行します。これにより、リリースが `GITHUB_TOKEN` で作られた場合も `main` のサイトが更新されます。[GitHub Actions のワークフロー起動条件](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)も参照してください。
+
+```sh
+gh workflow run pages.yml --repo Masashi-desu/Patch-IO --ref main
+```
+
+手動でリリースした場合も同じコマンドで反映できます。次回の `main` への push でも最新情報を確認します。サイト側のワークフローはリリースやタグを作成しません。
+
 ## 別のリポジトリに ZIP から手動公開する場合
 
 自動公開を使うリポジトリでは以下の手順は不要です。生成済みの ZIP を使う場合、サイト公開用のリポジトリに Node.js や Python は必要ありません。
 
 1. 公開に使うブランチを選びます。アプリのソースと同じリポジトリを使う場合は、公開物だけを置く `gh-pages` ブランチを推奨します。サイト専用の空リポジトリなら `main` も使えます。
-2. `output/Patch-IO-pages.zip` を展開し、**展開した中身** をそのブランチのルートに置いてコミット、プッシュします。`build-pages/` の中身をそのまま使うこともできます。隠しファイル `.nojekyll` も含めます。公開するのは次の内容です。
+2. `output/Patch-IO-guide-only.zip` を展開し、**展開した中身** をそのブランチのルートに置いてコミット、プッシュします。`build:pages` で生成した `build-pages/` の中身をそのまま使うこともできます。隠しファイル `.nojekyll` も含めます。公開するのは次の内容です。
 
 ```text
 .nojekyll
@@ -41,13 +53,10 @@ assets/
 images/
 examples/
 guide/
-downloads/
 ```
 
 3. GitHub のリポジトリで **Settings → Pages → Build and deployment** を開きます。**Source** を **Deploy from a branch**、ブランチを手順 1 で選んだもの、フォルダーを **/(root)** にして **Save** を押します。[GitHub 公式の公開元設定ガイド](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)も参照してください。
-4. GitHub Pages に表示された URL を開きます。「使い方を見る」から「見た目を変える」に進めること、`--level` の検索で HTML・CSS リファレンスに移動できること、ダウンロードの OS とファイル名が合うことを確認します。
-
-公開前にアプリ配布の可否を確認してください。標準の配布用 ZIP にはアプリの 4 パッケージが含まれます。Mac 版は Developer ID 未署名・未公証で、Windows x64、Intel Mac など一部の実機検証は未実施です。確認範囲は `guide/testing.html` に掲載しています。紹介だけを先行公開する場合の作り方は下記にあります。
+4. GitHub Pages に表示された URL を開きます。「使い方を見る」から「見た目を変える」に進めること、`--level` の検索で HTML・CSS リファレンスに移動できること、入手方法から GitHub Releases を開けることを確認します。
 
 アプリのソースツリー直下の `docs/` は、アプリに同梱する Markdown と画像の保管場所です。公開先には生成済みサイトを選んでください。ZIP をそのままリポジトリに置いたり、`build-pages` を親フォルダーごと置いたりすると、公開元の直下に `index.html` が来ません。
 
@@ -57,20 +66,23 @@ downloads/
 
 ```sh
 npm --prefix website ci
-npm --prefix website run bundle
+npm --prefix website run build:pages
+npm --prefix website test
 ```
 
-`bundle` は 4 パッケージの検証、HTML の生成、サイトのテスト、ZIP の作成と再読み込み検査を順番に行います。既存の `build-pages/` は生成のたびに置き換わります。編集は `website/` 内で行います。生成先と `dist/`、`node_modules/` はアプリの Git 管理対象外です。
+既存の `build-pages/` は生成のたびに置き換わります。編集は `website/` 内で行います。生成先と `dist/`、`node_modules/` はアプリの Git 管理対象外です。
 
-### 配布ファイルを含めない場合
+### オフラインで初回リリース前の状態を確認する
 
 ```sh
 npm --prefix website run bundle:guide
 ```
 
-この場合は「入手方法」として対応環境とソースからのビルド手順を表示します。`downloads/` とアプリのダウンロードリンクは生成しません。出力先は `output/Patch-IO-guide-only.zip` です。`build-pages/` は最後に生成した版になります。
+`npm --prefix website run build` と `bundle:guide` はネットワークを使わずに初回リリース前の状態を生成します。`bundle:guide` はテストと ZIP の検査も行います。出力先は `output/Patch-IO-guide-only.zip` です。`build-pages/` は最後に生成した版になります。
 
-通常の `npm --prefix website run build` は、`dist/SHA256SUMS.txt` があれば配布物を検証して同梱し、一覧がなければ紹介とガイドのみを生成します。`npm --prefix website run bundle` は配布物一式が必須で、ファイルが欠けている場合や検証に失敗した場合は停止します。
+### 配布ファイルを含むローカル版
+
+`npm --prefix website run bundle` はローカルの 4 パッケージの検証、HTML の生成、サイトのテスト、ZIP の作成と再読み込み検査を順番に行います。ファイルが欠けている場合や検証に失敗した場合は停止します。Mac 版は Developer ID 未署名・未公証で、Windows x64、Intel Mac など一部の実機検証は未実施です。確認範囲は `guide/testing.html` に掲載しています。
 
 ### 配布ファイル
 
@@ -100,6 +112,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory build-pages
 | 操作デモの図と動き | `website/templates/mixer.mjs`、`website/assets/demo.js` |
 | アプリ画面 | `docs/images/` と `website/images/` |
 | 入手方法、対応環境 | `website/templates/download.mjs` |
+| GitHub Releases のファイル名と判定 | `website/releases.mjs` |
 | 初回起動、配線、見た目 | `website/content/*.md` |
 | スキン仕様、CLI・MCP、設計、テスト | アプリと共有する `docs/*.md` |
 | ソースからビルド | ルート `README.md` の同名の節 |

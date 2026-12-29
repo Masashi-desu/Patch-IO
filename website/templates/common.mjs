@@ -53,12 +53,16 @@ export const guides = [
 function brand(base) {
   return `<a href="${base}index.html" class="brand" aria-label="Patch-I/O ホーム"><img width="41" height="41" src="${base}assets/icon.svg" alt="">Patch-I/O</a>`;
 }
-export function shell({title, description, type, content, version, packs}) {
+export function versionLabel({version, packs, release}) {
+  return release ? escape(release.tag) : (packs ? 'v' : '開発版 v') + version;
+}
+
+export function shell({title, description, type, content, version, packs, release}) {
   const home = type === 'home', docs = type === 'docs';
   const base = docs ? '../' : '';
   const index = home ? '' : base + 'index.html';
   const fullTitle = home ? 'Patch-I/O — ' + title : title + ' | Patch-I/O';
-  const cta = packs ? 'ダウンロード' : '入手方法';
+  const cta = packs || release ? 'ダウンロード' : '入手方法';
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -100,7 +104,7 @@ export function shell({title, description, type, content, version, packs}) {
   <main id="main">${content}</main>
   <footer>
     <div class="container footer">
-      <div>${brand(base)}<p>Virtual Audio Mixer · v${version}</p></div>
+      <div>${brand(base)}<p>Virtual Audio Mixer · ${versionLabel({version,packs,release})}</p></div>
       <nav aria-label="フッター">
         <a href="${base}guide/index.html">使い方</a>
         <a href="${base}guide/customize.html">スキンの作り方</a>

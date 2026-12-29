@@ -442,7 +442,9 @@ html:has(dialog[open]) {overflow:hidden}
 
 /* Release files */
 .releases {max-width:1060px;padding-block:82px 110px}
-.release-links {display:flex;flex-wrap:wrap;gap:12px 29px;margin-top:22px}
+.release-links {display:flex;flex-wrap:wrap;align-items:center;gap:12px 29px;margin-top:22px}
+.releases .lead {max-width:44em}
+.releases .release-links .button {min-height:50px;font-size:15px}
 .releases-list {margin:52px 0 38px}
 .release {display:grid;grid-template-columns:26% 1fr 224px;gap:27px;padding:35px 0;border-top:1px solid var(--line);align-items:start}
 .release:last-child {border-bottom:1px solid var(--line)}

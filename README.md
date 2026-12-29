@@ -51,6 +51,13 @@ Windows と Linux は miniaudio を通じて OS の音声 API を使用します
 
 C++20、CMake 3.24 以降とプラットフォームの開発環境を使います。初回は固定バージョンの依存ライブラリをダウンロードし SHA-256 を照合します。実行時は Electron、Node.js、Web サーバーを必要としません。
 
+[GitHub のリポジトリ](https://github.com/Masashi-desu/Patch-IO) からソースを取得し、プロジェクトのルートでお使いの OS の手順を実行します。
+
+```sh
+git clone https://github.com/Masashi-desu/Patch-IO.git
+cd Patch-IO
+```
+
 **macOS** では macOS 14.2 以降の SDK と Apple Clang が必要です。CMake が見つからない場合は Python 3 の仮想環境を `.tools/venv` に作ってビルドツールを入れます。
 
 ```sh

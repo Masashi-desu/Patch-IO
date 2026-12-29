@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node build.mjs",
+    "build:pages": "node build.mjs --github",
     "test": "node --test check.test.mjs pages.test.mjs",
     "bundle": "npm run build -- --release && npm test && python3 bundle.py",
     "bundle:guide": "npm run build -- --without-downloads && npm test && python3 bundle.py"

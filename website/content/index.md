@@ -4,7 +4,7 @@ Patch-I/O は、マイクやアプリの音を混ぜて、好きな出力先へ�
 
 ## アプリを開く {#install}
 
-[対応環境と入手方法](../download.html)を確認して、お使いの OS に合う版を用意します。
+[対応環境と入手方法](../download.html)を確認します。リリース版は [GitHub Releases](https://github.com/Masashi-desu/Patch-IO/releases) の **Assets** から、お使いの OS と CPU に合うファイルを選んでください。配布前の版は [ソースからビルド](build.html) できます。
 
 - **macOS 14.2 以降**　ZIP を展開して `Patch-IO.app` を「アプリケーション」など好きな場所に置きます。Apple Silicon と Intel の両方を含むアドホック署名版です。Developer ID 署名と公証は行っていません。macOS の保護機能により起動できない場合があります。
 - **Windows x64**　ZIP 全体を展開し、`bin` フォルダーを残したまま `Patch-IO.exe` を開きます。WebView2 Runtime が必要です。

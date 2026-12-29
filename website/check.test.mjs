@@ -6,6 +6,8 @@ import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parse} from 'parse5';
 import {guides} from './templates/common.mjs';
+import {download} from './templates/download.mjs';
+import {latestRelease, packages, releasesURL, sourceURL} from './releases.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)),'../build-pages');
 const read = name => readFileSync(join(root,name));
@@ -128,6 +130,11 @@ test('Desktop downloads match the published SHA-256 list',()=>{
   if (!files.has('downloads/SHA256SUMS.txt')) {
     assert.ok(!files.has('downloads'));
     assert.ok(!docs['download.html'].html.includes('href="downloads/'));
+    for (const file of ['download.html','guide/build.html']) {
+      assert.ok(docs[file].refs.some(ref=>ref.target===sourceURL),file);
+    }
+    assert.ok(docs['download.html'].refs.some(ref=>ref.target===releasesURL));
+    assert.ok(docs['guide/index.html'].refs.some(ref=>ref.target===releasesURL));
     return;
   }
   const list = read('downloads/SHA256SUMS.txt').toString().trim().split('\n');
@@ -138,4 +145,32 @@ test('Desktop downloads match the published SHA-256 list',()=>{
     assert.ok(links.includes('downloads/'+file),file);
     assert.equal(createHash('sha256').update(read('downloads/'+file)).digest('hex'),sum);
   }
+});
+test('Before a release, link to Releases and build instructions without a broken latest link',async()=>{
+  const release = await latestRelease(()=>new Response(null,{status:404}));
+  assert.equal(release,null);
+  const html = download({version:'0.1.0',release});
+  assert.match(html,/初回リリースを準備/);
+  assert.ok(html.includes(`href="${releasesURL}"`));
+  assert.doesNotMatch(html,/releases\/latest|href="downloads\//);
+  for (const os of ['macos','windows','linux']) assert.ok(html.includes('guide/build.html#'+os));
+});
+test('Published releases point to GitHub, with build instructions for missing platforms',async()=>{
+  const mac = {name:packages.mac,state:'uploaded',size:1234};
+  const info = {tag_name:'v1.2.3',assets:[mac,{...mac,name:packages.windows,state:'starter'},
+    {...mac,name:packages.linuxArm64,size:0},{...mac,name:'source.zip'}]};
+  const load = data=>latestRelease(()=>Response.json(data));
+  for (const override of [{draft:true},{prerelease:true},{assets:[]},{assets:info.assets.slice(1)}]) {
+    assert.equal(await load({...info,...override}),null);
+  }
+  const release = await load(info);
+  assert.deepEqual(release,{tag:'v1.2.3',assets:[packages.mac]});
+  const html = download({version:'2.0.0',release});
+  assert.ok(html.includes(`href="${releasesURL}/latest"`));
+  assert.match(html,/v1\.2\.3/);
+  assert.ok(html.includes(packages.mac) && !html.includes(packages.windows));
+  assert.ok(html.includes('guide/build.html#windows') && !html.includes('guide/build.html#macos'));
+  assert.doesNotMatch(html,/初回リリースを準備|href="downloads\/|2\.0\.0/);
+  await assert.rejects(latestRelease(()=>new Response(null,{status:403})),/HTTP 403/);
+  await assert.rejects(load({}),/Invalid GitHub release/);
 });

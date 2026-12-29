@@ -49,7 +49,7 @@ function gallery() {
   </section>`;
 }
 export function home(data) {
-  const cta = data.packs ? 'ダウンロード' : '入手方法';
+  const cta = data.packs || data.release ? 'ダウンロード' : '入手方法';
   const content = `
     <section class="hero" aria-labelledby="tagline">
       <div class="container hero-inner">
