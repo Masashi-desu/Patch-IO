@@ -77,7 +77,8 @@ test('All pages can be reached from the landing page',()=>{
   for (const file of files) assert.doesNotMatch(file,/^\.git|\.DS_Store|\.app\/|\.env|node_modules|source\.zip/);
 });
 test('Every page shares the same appearance controls and sets the theme before styling',()=>{
-  for (const [file,{tags}] of Object.entries(docs)) {
+  for (const [file,{tags,html}] of Object.entries(docs)) {
+    assert.match(html,/@media \(prefers-reduced-motion:no-preference\) \{ @view-transition \{navigation:auto\}/,file);
     const buttons = tags.filter(t=>t.tag==='button' && t.attr['data-theme']);
     assert.deepEqual(buttons.map(t=>t.attr['data-theme']),['light','dark'],file);
     assert.ok(buttons.every(t=>t.attr['aria-label'] && t.attr.type==='button'),file);

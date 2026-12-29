@@ -19,7 +19,7 @@ function introduction({packs,release}) {
     <div class="release-links">${link('guide/index.html','セットアップと初回起動')}${link('guide/testing.html#results','検証済みの範囲')}</div>`;
   const message = release
     ? 'GitHub Releases の「Assets」から、お使いの OS と CPU に合うファイルを選んでください。'
-    : '初回リリースを準備しています。アプリの配布と更新情報の掲載は GitHub Releases で行います。今すぐ試すには、ソースからビルドしてください。';
+    : '初回リリースを準備中です。アプリと更新情報は GitHub Releases で公開します。<br>公開前でも、ソースからビルドして試せます。';
   return `<p class="lead">${message}</p>
     <div class="release-links">
       <a class="button primary" href="${releasesURL}${release ? '/latest' : ''}">${release ? 'GitHub で最新版を見る' : 'GitHub Releases を見る'}${icon('external',18)}</a>

@@ -79,7 +79,7 @@ export function shell({title, description, type, content, version, packs, releas
   <meta property="og:description" content="${escape(description)}">
   <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
   <script src="${base}assets/appearance.js"></script>
-  ${home || docs ? '<style>@media (prefers-reduced-motion:no-preference) { @view-transition {navigation:auto} }</style>' : ''}
+  <style>@media (prefers-reduced-motion:no-preference) { @view-transition {navigation:auto} }</style>
   <link rel="stylesheet" href="${base}assets/site.css">
   ${docs ? '<link rel="stylesheet" href="../assets/docs.css">' : ''}
   <script src="${base}assets/site.js" defer></script>

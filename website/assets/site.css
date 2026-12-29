@@ -422,7 +422,7 @@ html:has(dialog[open]) {overflow:hidden}
   ::view-transition-group(*) {animation-duration:.3s}
   :root:not(.theme-fade)::view-transition-old(root) {animation:page-out .3s ease-in-out both;mix-blend-mode:plus-lighter}
   :root:not(.theme-fade)::view-transition-new(root) {animation:page-in .3s ease-in-out both;mix-blend-mode:plus-lighter}
-  .page-entry .docs main,.page-return :is(.docs,.home) main {animation:page-in .3s ease-out both}
+  .page-entry :is(.docs,.download) main,.page-return main {animation:page-in .3s ease-out both}
   /* Use the native crossfade for the entire viewport, keeping the sliding pill live. */
   .theme-fade::view-transition {pointer-events:none}
   .theme-fade .theme-pill {view-transition-name:theme-pill;transition:background-color .3s}
