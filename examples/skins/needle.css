@@ -1,0 +1,69 @@
+.panel {
+  --surface: #272a28;
+  --text: #f7f1dc;
+  --sub: #ccc6b6;
+  --edge: #12140f;
+  --rail: #484c45;
+  --color: #f3bb67;
+  background: linear-gradient(158deg,#43463f, #232624 60%, #2d302c);
+  border-radius: 10px;
+  box-shadow: inset 0 2px #ffffff35, inset 0 -3px #0003, 0 4px 8px #13191022;
+}
+.badge { background: #191d19; color: #f1c680; }
+.housing {
+  margin-top: 16px;
+  border-radius: 8px;
+  padding: 5px;
+  background: linear-gradient(#151715,#55534c);
+  box-shadow: inset 0 -1px #ffffff45, 0 1px #ffffff40;
+}
+.dial {
+  position: relative;
+  overflow: hidden;
+  height: 105px;
+  border: 1px solid #151712;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 65%, #fff4d3, #f9dca3 85%);
+  box-shadow: inset 0 3px 12px #693c1355;
+  color: #4d3920;
+  font: 10px ui-monospace, monospace;
+  text-align: center;
+}
+.dial > * { position: absolute; left: 50%; }
+.dial .ticks {
+  height: 160px;
+  width: 160px;
+  margin-left: -80px;
+  top: 19px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from -49deg, #57462b 0 1deg, transparent 1deg 4.9deg);
+  clip-path: polygon(50% 50%, -12% 0%, 112% 0%);
+  mask: radial-gradient(transparent 61%, black 62% 71%, transparent 72%);
+  -webkit-mask: radial-gradient(transparent 61%, black 62% 71%, transparent 72%);
+}
+.mark { width: 30px; margin-left: -15px; font-size: 10px; top: 6px; }
+.low { transform:translate(-70px,29px); }
+.mid-low { transform:translate(-39px,7px); }
+.mid-high { transform:translate(39px,7px); }
+.high { color:#b23923;transform:translate(70px,29px); }
+.dial strong { top:47px; font: bold 13px Georgia, serif; letter-spacing:2px;transform:translateX(-50%); }
+.dial small { top:63px; font-size:9px; transform:translateX(-50%); }
+.needle {
+  width:2px; height:80px; bottom:4px; margin-left:-1px;
+  background:#b62c1d;
+  transform-origin:50% 100%;
+  transform:rotate(calc(-49deg + 98deg * var(--level, 0)));
+  transition:transform 95ms ease-out;
+  box-shadow: 1px 2px 2px #54381745;
+}
+.axle {
+  height:29px; width:42px; border-radius:50%;
+  margin-left:-21px; bottom:-16px;
+  background:linear-gradient(#656150,#161914);
+  box-shadow: inset 0 1px #f6deb570, 0 0 0 1px #231c10;
+}
+.channels { margin:12px 0; }
+.meter-fill { background: #ecb56c; }
+.gain::-webkit-slider-thumb { border-radius: 3px; width:11px; height:18px; margin-top:-7px; }
+.engraving { font:9px var(--mono); text-align:center; letter-spacing:1px; color:#cecab9; margin-top:9px; }

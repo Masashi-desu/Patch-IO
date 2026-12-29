@@ -1,0 +1,13 @@
+[
+  {"op":"patch.add","id":"lab","name":"メーターテスト"},
+  {"op":"node.add","id":"left","kind":"input","name":"テスト音 A","device":"tone","gainDb":-4,"pan":-0.6},
+  {"op":"node.add","id":"right","kind":"input","name":"テスト音 B","device":"tone","gainDb":-10,"pan":0.8},
+  {"op":"node.add","id":"mix","kind":"bus","name":"Main Mix"},
+  {"op":"node.add","id":"meter","kind":"output","name":"ステレオ出力","device":"meter"},
+  {"op":"node.add","id":"channel","kind":"output","name":"L チャンネル","device":"meter","gainDb":-8},
+  {"op":"connect","from":"left","to":"mix"},
+  {"op":"connect","from":"right","to":"mix"},
+  {"op":"connect","from":"mix","to":"meter"},
+  {"op":"connect","from":"mix","to":"channel","out":"L","in":"L"},
+  {"op":"connect","from":"mix","to":"channel","out":"L","in":"R"}
+]

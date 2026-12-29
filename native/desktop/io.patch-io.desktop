@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Patch-I/O
+Comment=Route inputs through a native stereo mixer
+Comment[ja]=入力と出力をステレオミキサーで接続
+Exec=Patch-IO
+Icon=io.patch-io
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;

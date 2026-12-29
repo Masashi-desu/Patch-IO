@@ -1,0 +1,13 @@
+.DS_Store
+.tools/
+build*/
+dist/
+/stage/
+__pycache__/
+.cache/
+node_modules/
+*.xcuserstate
+compile_commands.json
+
+.playwright-cli/
+output/

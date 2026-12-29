@@ -1,0 +1,37 @@
+.workspace {
+  --paper: #242931;
+  --side: #20242b;
+  --ground: #171a20;
+  --grid: #30343d;
+  --ink: #f1f4f7;
+  --muted: #abb5c4;
+  --line: #353b46;
+  --hover: #303641;
+  --brand: #7be4cd;
+  --primary: #197966;
+  --tint: #1b3e39;
+  --node-bg: #2a3039;
+  --node-line: #404753;
+  --node-rail: #444d59;
+  color-scheme: dark;
+  grid-template-columns: minmax(0, 1fr) 218px;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "desk sidebar";
+}
+.desk {
+  grid-area: desk;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: 68px minmax(0, 1fr) 42px;
+  grid-template-areas: "toolbar" "canvas" "status";
+}
+.sidebar {
+  border-left: 1px solid var(--line);
+  border-right: 0;
+}
+.logo { color: var(--primary); }
+.node[data-kind="bus"] { --node-color: #ad9cff; }
+@media (max-width: 1020px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 68px; }
+}

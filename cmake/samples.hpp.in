@@ -1,0 +1,9 @@
+#pragma once
+namespace patch::samples {
+inline constexpr char needleHTML[] = R"PATCHIO(@needleHTML@)PATCHIO";
+inline constexpr char needleCSS[] = R"PATCHIO(@needleCSS@)PATCHIO";
+inline constexpr char graphiteHTML[] = R"PATCHIO(@graphiteHTML@)PATCHIO";
+inline constexpr char graphiteCSS[] = R"PATCHIO(@graphiteCSS@)PATCHIO";
+inline constexpr char levelCheck[] = R"PATCHIO(@levelCheck@)PATCHIO";
+inline constexpr char skinGuide[] = R"PATCHIO(@skinGuide@)PATCHIO";
+}

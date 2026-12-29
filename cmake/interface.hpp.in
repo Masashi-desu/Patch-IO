@@ -1,0 +1,10 @@
+#pragma once
+#include <string>
+namespace patch {
+inline constexpr const char* documentParts[] = {R"PATCHIO(@html@)PATCHIO"};
+inline std::string document() {
+    std::string html;
+    for (auto part : documentParts) html += part;
+    return html;
+}
+}
